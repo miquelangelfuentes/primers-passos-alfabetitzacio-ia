@@ -6,10 +6,10 @@
   <meta name="description" content="Deu propostes didàctiques d’alfabetització en IA per a I5 i primària, amb orientacions curriculars per a Catalunya.">
   <title>Primers passos en l’alfabetització en IA</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=footer-2">
-  <script defer src="assets/activitats.js"></script>
-  <script defer src="assets/glossari.js"></script>
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=review-1">
+  <script defer src="assets/activitats.js?v=review-1"></script>
+  <script defer src="assets/glossari.js?v=review-1"></script>
+  <script defer src="app.js?v=review-1"></script>
 </head>
 <body>
   <a class="skip" href="#contingut">Aneu al contingut</a>
@@ -33,9 +33,9 @@
       <h2 id="cataleg-titol" class="sr-only">Catàleg</h2>
       <fieldset id="views" class="views">
         <legend class="sr-only">Tipus de recurs</legend>
-        <label><input type="radio" name="vista" value="activitats" checked><span>Propostes didàctiques</span></label>
-        <label><input type="radio" name="vista" value="materials"><span>Materials</span></label>
-        <label><input type="radio" name="vista" value="glossari"><span>Glossari</span></label>
+        <label><input type="radio" name="vista" value="activitats" checked><span>Propostes didàctiques <small id="count-activitats"></small></span></label>
+        <label><input type="radio" name="vista" value="materials"><span>Materials <small id="count-materials"></small></span></label>
+        <label><input type="radio" name="vista" value="glossari"><span>Glossari <small id="count-glossari"></small></span></label>
       </fieldset>
       <div class="library">
         <aside aria-labelledby="filtres-titol">
@@ -64,19 +64,36 @@
       </div>
       <noscript><p>Activeu el JavaScript per consultar els filtres. També podeu consultar el PDF original a les fonts.</p></noscript>
     </section>
+    <section class="reading" id="context" aria-labelledby="context-titol">
+      <h2 id="context-titol">Abans de portar una proposta a l’aula</h2>
+      <p>Consulteu les <a href="https://repositori.educacio.gencat.cat/handle/20.500.12694/8382" target="_blank" rel="noopener noreferrer">Orientacions per a l’ús de la intel·ligència artificial als centres educatius</a> (setembre de 2026). L’alumnat d’educació infantil i primària (I5–5è, menor de 14 anys) no ha d’utilitzar eines d’IA de propòsit general de manera autònoma ni crear comptes personals.</p>
+      <p>Si voleu projectar o demostrar alguna eina digital en línia, cal l’aprovació prèvia del centre i del delegat o delegada de protecció de dades (amb l’entrenament de models desactivat i informant-ne les famílies). L’autorització i la configuració corresponen al centre, no a aquest catàleg.</p>
+      <p>Treballeu sempre amb exemples ficticis i no introduïu dades personals pròpies ni de tercers. El catàleg distingeix dues modalitats: "Sense pantalles" (jocs, dibuix i conversa sense dispositius) i "Materials preparats o demostració" (on el docent prepara les mostres o opera l’eina, sempre amb una alternativa en paper a cada fitxa). Les eines externes citades a la guia original (com Adobe Firefly, Canva Magic, NotebookLM, Google Teachable Machine, YouTube o Online Stopwatch) són referències opcionals de partida, no serveis preautoritzats per a l’aula.</p>
+      <p><a href="correspondencies.html">Consulteu les correspondències curriculars i els codis del catàleg</a>.</p>
+    </section>
     <section class="reading" id="credits" aria-labelledby="credits-titol">
       <h2 id="credits-titol">Fonts i crèdits</h2>
-      <p>Adaptació web en català de <cite lang="en">AI Literacy in the Early Learning Classroom: A Guide for Educators</cite>, ISTE+ASCD, 2026. Cada fitxa indica l’autoria de la proposta original i enllaça a les pàgines del document.</p>
+      <p>Adaptació web en català de <cite lang="en">AI Literacy in the Early Learning Classroom: A Guide for Educators</cite>, <a href="https://iste-ascd.org/" hreflang="en" target="_blank" rel="noopener noreferrer">ISTE+ASCD</a>, 2026. Cada fitxa indica l’autoria de la proposta original i enllaça a les pàgines del document.</p>
       <p>Les fitxes adapten les deu propostes didàctiques de la guia. Inclouen un resum, una seqüència d’aula, exemples de materials i propostes d’avaluació. El PDF recull la seqüència didàctica completa de cada proposta i les referències als materials complementaris.</p>
       <ul>
-        <li><a href="assets/AI_Literacy_Early_Learning_Classroom.pdf" hreflang="en">Guia original (PDF en anglès)</a></li>
-        <li><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Contingut i adaptació sota CC BY 4.0</a></li>
-        <li><a href="https://www.gnu.org/licenses/gpl-3.0.html">Codi propi sota llicència GNU GPL v3</a>. <a href="fonts/OFL.txt">Inter, de Rasmus Andersson, sota SIL OFL 1.1</a>.</li>
+        <li><a href="assets/AI_Literacy_Early_Learning_Classroom.pdf" hreflang="en" target="_blank" rel="noopener noreferrer">Guia original (PDF en anglès)</a></li>
+        <li><a href="https://creativecommons.org/licenses/by/4.0/deed.ca" target="_blank" rel="noopener noreferrer">Contingut d’ISTE+ASCD i adaptació textual sota CC BY 4.0</a>. Els recursos, obres i eines de tercers citats a la guia original (com el llibre <cite>Clink</cite> o aplicacions externes) conserven les seves llicències i drets.</li>
+        <li><a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">Codi propi sota llicència GNU GPL v3</a> (<a href="LICENSE-SCOPE.md" target="_blank" rel="noopener noreferrer">abast de la llicència</a>). <a href="fonts/OFL.txt" target="_blank" rel="noopener noreferrer">Inter, de Rasmus Andersson, sota SIL OFL 1.1</a>. Icones de Lucide (<a href="LICENSE-LUCIDE.txt" target="_blank" rel="noopener noreferrer">ISC/MIT</a>).</li>
+      </ul>
+      <h3>Fonts de consulta</h3>
+      <ul>
+        <li><a href="https://www.termcat.cat/ca/diccionaris-en-linia/347" target="_blank" rel="noopener noreferrer">TERMCAT: Terminologia de la intel·ligència artificial</a>.</li>
+        <li><a href="https://repositori.educacio.gencat.cat/handle/20.500.12694/8382" target="_blank" rel="noopener noreferrer">Orientacions per a l’ús de la intel·ligència artificial als centres educatius (setembre de 2026)</a>.</li>
+        <li><a href="https://ailiteracyframework.org/frameworks/" hreflang="en" target="_blank" rel="noopener noreferrer">Marc AILit de l’OCDE i la Comissió Europea</a>.</li>
+        <li><a href="https://joint-research-centre.ec.europa.eu/scientific-activities/key-competences-lifelong-learning/digital-competence-framework-digcomp_en" hreflang="en" target="_blank" rel="noopener noreferrer">DigComp, marc europeu de competència digital</a>.</li>
+        <li><a href="https://projectes.xtec.cat/ia/" target="_blank" rel="noopener noreferrer">Intel·ligència artificial en educació (XTEC)</a>.</li>
+        <li><a href="https://www.apdcat.cat/" target="_blank" rel="noopener noreferrer">Autoritat Catalana de Protecció de Dades</a>.</li>
+        <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689" target="_blank" rel="noopener noreferrer">Reglament (UE) 2024/1689, text consolidat</a>.</li>
       </ul>
       <h3>Ús d’IA i revisió</h3>
-      <p>S’ha fet servir IA per redactar l’adaptació a partir de la guia, revisar la llengua, proposar les correspondències i implementar el web. S’han contrastat els títols, l’autoria, les pàgines i les seqüències didàctiques. L’adaptació està pendent de validació humana.</p>
-      <h3>Privadesa</h3>
-      <p>La cerca i els filtres funcionen al navegador. El catàleg no demana dades personals ni incorpora analítica. Els enllaços externs s’obren quan se segueixen.</p>
+      <p>S’ha fet servir IA per redactar l’adaptació a partir de la guia, revisar la llengua, proposar les correspondències i implementar el web. S’han contrastat els títols, l’autoria, les pàgines, el glossari, les modalitats d’ús i l’accessibilitat del web amb el document original. L’adaptació resta pendent de validació humana didàctica i lingüística, així com de les comprovacions que cada centre faci abans de dur una proposta a l’aula.</p>
+      <h3>Privacitat</h3>
+      <p>La cerca i els filtres funcionen al navegador. El catàleg no demana dades personals, no desa cerques ni incorpora analítica. Els enllaços externs només s’obren quan se segueixen.</p>
     </section>
   </main>
   <footer><div class="wrap footer"><span>Primers passos en IA</span> <span class="footer-links"><a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">Codi: GNU GPL v3</a> <span class="footer-separator" aria-hidden="true">|</span> <a href="https://creativecommons.org/licenses/by/4.0/deed.ca" target="_blank" rel="noopener noreferrer">Contingut adaptat: CC BY 4.0</a> <span class="footer-separator" aria-hidden="true">|</span> <a href="https://github.com/miquelangelfuentes/primers-passos-alfabetitzacio-ia" target="_blank" rel="noopener noreferrer">Codi obert</a></span> <a href="#contingut">Torneu a dalt <svg class="footer-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></svg></a></div></footer>

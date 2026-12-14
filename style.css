@@ -38,7 +38,7 @@ a:hover { text-decoration-thickness: .14em; }
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.skip:focus { position: absolute; z-index: 1; background: white; padding: .5rem; }
+.skip:focus { position: absolute; z-index: 1; background: white; color: var(--forest); border: 2px solid var(--forest); padding: .5rem; }
 .masthead { border-bottom: 1px solid var(--line); background: #fff0e4; }
 .bar, .footer { display: flex; justify-content: space-between; align-items: center; gap: .75rem 1.5rem; flex-wrap: wrap; padding-block: 1rem; }
 .brand { display: inline-flex; gap: .65rem; align-items: center; font-size: 1.125rem; font-weight: 790; text-decoration: none; }
@@ -88,10 +88,7 @@ form button { margin-top: .65rem; justify-self: start; color: var(--forest); }
 .entry-body dt { font-weight: 700; margin-top: .9rem; }
 .entry-body dd { margin: .2rem 0 0; max-width: 67ch; }
 .entry-body ul { margin-block: .2rem; padding-inline-start: 1.25rem; }
-.paging { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; padding-block: 1rem; border-top: 1px solid var(--line); font-size: var(--sm); }
 .reading { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-.context-entry { padding-block: .55rem; border-top: 1px solid var(--line); }
-.context-entry summary { cursor: pointer; font-weight: 680; padding: .4rem 0; }
 footer { margin-top: 2rem; border-top: 1px solid var(--line); background: #fff0e4; font-size: var(--sm); }
 
 @media (max-width: 720px) {
@@ -107,13 +104,6 @@ footer { margin-top: 2rem; border-top: 1px solid var(--line); background: #fff0e
 }
 
 .intro + .reading { margin-top: 0; }
-.correspondence-search { display: block; max-width: 35rem; }
-.correspondence-search label { display: block; margin-bottom: .35rem; }
-.code-results { padding-inline-start: 1.3rem; }
-.code-results li { margin-block: .6rem; }
-.code-results span { display: block; color: var(--muted); font-size: var(--sm); }
-.stage-match { padding-block: .75rem; border-top: 1px solid var(--line); }
-.stage-match h3, .stage-match p { margin: 0 0 .45rem; }
 .correspondence-pairs dt { font-weight: 690; margin-top: 1rem; }
 .correspondence-pairs dd { max-width: 67ch; margin-inline-start: 0; }
 .correspondences-title { font-size: clamp(2rem, 6.5vw, 4.5rem); overflow-wrap: anywhere; }

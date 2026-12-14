@@ -11,7 +11,11 @@ const collation = new Intl.Collator("ca");
 const normalized = text => String(text).normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 const indexed = activitats.map(item => ({
   ...item,
-  search: normalized([item.id, item.nom, item.resum, item.objectiu, item.marc, itineraris[item.tram], temes[item.tema][0]].join(" ")),
+  search: normalized([
+    item.id, item.nom, item.autor, item.resum, item.objectiu, item.materials,
+    item.passos.join(" "), item.evidencies, item.suport, item.marc,
+    item.proteccio || "", itineraris[item.tram], temes[item.tema][0],
+  ].join(" ")),
 }));
 const terms = [...glossari].sort((a, b) => collation.compare(a[0], b[0]));
 let view = "activitats";
@@ -33,6 +37,8 @@ function source(page, lastPage = page) {
   const range = lastPage === page ? `pàgina ${page}` : `pàgines ${page}–${lastPage}`;
   const pdf = link(`PDF original en anglès, ${range}`, `assets/AI_Literacy_Early_Learning_Classroom.pdf#page=${page}`);
   pdf.hreflang = "en";
+  pdf.target = "_blank";
+  pdf.rel = "noopener noreferrer";
   return pdf;
 }
 
@@ -74,6 +80,7 @@ function card(item, material = false) {
     body.append(element("p", item.resum));
     field(list, "Durada", item.durada);
     field(list, "Modalitat", item.mode);
+    if (item.proteccio) field(list, "Edat, protecció de dades i alternativa", item.proteccio);
     field(list, "Objectiu d’aprenentatge", item.objectiu);
     field(list, "Preparació i materials", item.materials);
     field(list, "Seqüència d’aula", item.passos, true);
@@ -108,7 +115,7 @@ function render() {
       meaning.append(document.createTextNode(" "), source(page));
       list.append(term, meaning);
     }
-    results.replaceChildren(list);
+    results.replaceChildren(...(filtered.length ? [list] : []));
     get("status").textContent = filtered.length ? `${filtered.length} ${filtered.length === 1 ? "terme" : "termes"}` : "Cap terme. Proveu una altra cerca.";
     return;
   }
@@ -145,6 +152,10 @@ function refresh() {
 options(etapa, "Tots els trams", Object.entries(itineraris));
 options(tema, "Tots els temes", Object.entries(temes).map(([id, [label]]) => [id, label]));
 options(modalitat, "Totes les opcions", [...new Set(activitats.map(item => item.mode))].map(mode => [mode, mode]));
+
+get("count-activitats").textContent = activitats.length;
+get("count-materials").textContent = activitats.length;
+get("count-glossari").textContent = terms.length;
 
 form.addEventListener("submit", event => event.preventDefault());
 form.addEventListener("input", refresh);

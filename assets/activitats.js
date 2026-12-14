@@ -15,7 +15,7 @@ const temes = {
 const activitats = [
   {
     id: "INI-A01", tram: "inici", tema: "criteri", nom: "Detectius de la IA: persona o màquina?",
-    autor: "Colleen Graham", inici: 5, fi: 13, durada: "30-40 min o dues sessions de 20 min", mode: "Sense pantalles",
+    autor: "Colleen Graham", inici: 5, fi: 13, durada: "30–40 min o dues sessions de 20 min", mode: "Sense pantalles",
     resum: "L’alumnat compara dues produccions sobre el mateix tema i descobreix per què les pistes necessiten una font que les confirmi.",
     objectiu: "Distingir una observació d’una hipòtesi sobre l’autoria i explicar com es pot comprovar l’origen d’un contingut.",
     materials: "Prepareu parelles de textos breus, dibuixos o endevinalles. Anoteu la procedència de cada element abans d’amagar-la. Tingueu a mà una pissarra o un paper gran.",
@@ -32,7 +32,7 @@ const activitats = [
   },
   {
     id: "INI-A02", tram: "inici", tema: "disseny", nom: "Taller de robots que ajuden",
-    autor: "Colleen Graham", inici: 14, fi: 20, durada: "30-45 min o dues sessions de 20 min", mode: "Sense pantalles",
+    autor: "Colleen Graham", inici: 14, fi: 20, durada: "30–45 min o dues sessions de 20 min", mode: "Sense pantalles",
     resum: "L’alumnat dibuixa un robot amb un propòsit i decideix quines regles hauria de seguir.",
     objectiu: "Relacionar les decisions de disseny amb les necessitats de les persones i preveure què passa quan una regla és incompleta.",
     materials: "Prepareu paper, colors i exemples de màquines amb funcions diferents. Feu una fitxa amb espai per al dibuix, el propòsit i les regles.",
@@ -50,6 +50,7 @@ const activitats = [
   {
     id: "INI-A03", tram: "inici", tema: "equitat", nom: "Pot ser just un robot?",
     autor: "Jennifer L. Freedman", inici: 21, fi: 27, durada: "45 min", mode: "Sense pantalles",
+    proteccio: "El llibre Clink (Kelly DiPucchio) citat a la guia original té drets d’autor propis i no forma part de la llicència CC BY 4.0. Alternativa: feu servir un relat propi d’aula amb un dilema equivalent sobre regles i empatia.",
     resum: "La lectura compartida de Clink obre una conversa sobre les regles de les màquines, les necessitats diferents i l’empatia.",
     objectiu: "Explicar per què aplicar una regla idèntica pot tenir efectes diferents segons la situació de cada persona.",
     materials: "Feu servir un exemplar de Clink, de Kelly DiPucchio, o un relat propi amb un dilema equivalent. Prepareu un mural amb dues columnes.",
@@ -78,7 +79,7 @@ const activitats = [
     ],
     evidencies: "L’alumnat identifica la dada que ha condicionat la recomanació i justifica si la seguiria.",
     suport: "Feu servir símbols per representar les preferències i oferiu una parella de targetes per triar abans d’ampliar el nombre d’opcions.",
-    marc: "Primària: Matemàtiques i Coneixement del Medi. CD4 si es treballa quina informació convé compartir amb els serveis digitals.",
+    marc: "Infantil: descoberta de l’entorn i comunicació. Primària: Matemàtiques i Coneixement del Medi. CD4 si es treballa quina informació convé compartir amb els serveis digitals.",
     material: ["Perfil A: li agraden els animals marins i el color blau.", "Perfil B: li agraden els animals del bosc i el color verd.", "Opcions: conte sobre dofins, joc del bosc, llibre de dinosaures.", "Quina dada explica la recomanació? Què podria triar la persona?"]
   },
   {
@@ -101,6 +102,7 @@ const activitats = [
   {
     id: "PRI-A01", tram: "mitja", tema: "criteri", nom: "Primers passos per entendre la IA",
     autor: "Mia Gutsell", inici: 42, fi: 46, durada: "30 min", mode: "Materials preparats o demostració",
+    proteccio: "L’alumnat menor de 14 anys no ha d’utilitzar eines d’IA de propòsit general de manera autònoma ni crear comptes; eviteu dades personals i reviseu prèviament el vídeo o el dau digital si els projecteu. Alternativa sense pantalles: feu tota la sessió amb un dau físic, la graella de paraules i imatges impreses de procedència documentada.",
     resum: "Una seqüència amb un dau, exemples quotidians i dues imatges introdueix els patrons, la predicció i la necessitat de contrastar.",
     objectiu: "Explicar que alguns sistemes generatius produeixen respostes a partir de patrons i identificar preguntes de verificació.",
     materials: "Prepareu un dau, una graella amb sis paraules i dues imatges de procedència documentada. El vídeo de l’original és opcional en aquesta adaptació.",
@@ -118,6 +120,7 @@ const activitats = [
   {
     id: "PRI-A02", tram: "mitja", tema: "equitat", nom: "El filtre de l’equitat",
     autor: "Kim Vlasblom", inici: 47, fi: 53, durada: "50 min", mode: "Sense pantalles",
+    proteccio: "La proposta principal es fa sense pantalles. Si feu l’extensió opcional amb Google Teachable Machine citada a la guia (p. 49), reviseu-la abans amb el centre, feu-ne només demostració docent sense comptes d’alumnat i utilitzeu únicament objectes o dibuixos (mai fotografies de l’alumnat).",
     resum: "Dos equips entrenen i posen a prova un robot que classifica activitats del pati. Els resultats canvien quan es revisa el conjunt d’exemples.",
     objectiu: "Identificar un biaix en el conjunt d’exemples i explicar com es podria provar i millorar un sistema de classificació.",
     materials: "Prepareu targetes fictícies del pati, un conjunt inicial amb un patró esbiaixat i un de més variat. Reserveu targetes que no hagin aparegut a l’entrenament.",
@@ -135,6 +138,7 @@ const activitats = [
   {
     id: "PRI-A03", tram: "mitja", tema: "criteri", nom: "Atureu-vos, comproveu i decidiu",
     autor: "Greta Sandler", inici: 54, fi: 62, durada: "60 min", mode: "Materials preparats o demostració",
+    proteccio: "L’alumnat menor de 14 anys no ha d’interactuar directament amb eines d’IA de propòsit general ni introduir-hi dades personals; prepareu les mostres abans de la classe o feu una demostració en un compte autoritzat pel centre amb l’entrenament desactivat. Alternativa sense pantalles: repartiu les mostres impreses del pop i l’os polar i comproveu-les amb llibres o enciclopèdies d’aula.",
     resum: "Una rutina de verificació ajuda a decidir si cal acceptar, revisar o descartar una resposta generada.",
     objectiu: "Contrastar afirmacions concretes amb fonts de confiança i justificar què es conserva o es corregeix.",
     materials: "Prepareu les mostres sobre el pop i l’os polar i fonts de consulta adequades a l’edat. A les mostres hi ha errors intencionats.",
@@ -152,6 +156,7 @@ const activitats = [
   {
     id: "PRI-A04", tram: "mitja", tema: "escriptura", nom: "Taller de relats: reviseu l’esborrany de la IA",
     autor: "Kim Vlasblom", inici: 63, fi: 68, durada: "45 min", mode: "Materials preparats o demostració",
+    proteccio: "L’alumnat menor de 14 anys no ha d’accedir directament a eines d’IA generativa ni compartir-hi dades personals; si feu una demostració en directe, opereu l’eina vosaltres en un compte autoritzat pel centre, sense entrenament de models i amb un text fictici. Alternativa sense pantalles: repartiu un esborrany imprès amb errors intencionats i feu tota la revisió en paper.",
     resum: "L’alumnat revisa un esborrany i hi introdueix canvis que milloren la coherència i l’expressió.",
     objectiu: "Justificar una revisió pròpia i explicar quina part del procés s’ha fet amb suport d’IA.",
     materials: "Prepareu mitjos fulls, un esborrany amb errors intencionats i una pauta d’edició. Si feu una demostració, feu servir l’eina vosaltres.",
@@ -169,6 +174,7 @@ const activitats = [
   {
     id: "PRI-A05", tram: "mitja", tema: "disseny", nom: "Dissenyeu un assistent d’avís meteorològic",
     autor: "Eric Walters", inici: 69, fi: 78, durada: "Tres sessions de 45 min", mode: "Materials preparats o demostració",
+    proteccio: "Tot i que la guia original cita Adobe Firefly, Canva Magic i NotebookLM (p. 72), l’alumnat menor de 14 anys no ha d’utilitzar eines d’IA generativa ni crear comptes; no utilitzeu dades personals ni difongueu els avisos simulats com si fossin reals; qualsevol demostració ha de ser només docent en un servei autoritzat pel centre i sense entrenament de models. Alternativa sense pantalles: feu tot el prototip en paper amb casos meteorològics ficticis i exemples impresos d’avisos oficials.",
     resum: "Els equips elaboren un prototip de paper que mostra quines dades, decisions i revisions caldrien per preparar un missatge.",
     objectiu: "Dissenyar i justificar un flux de dades, procés i resposta, i identificar quan s’ha de verificar un avís abans de compartir-lo.",
     materials: "Prepareu un cas meteorològic fictici, una plantilla de prototip i exemples d’avisos oficials per analitzar a classe.",

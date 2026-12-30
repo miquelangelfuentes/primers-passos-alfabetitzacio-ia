@@ -86,6 +86,11 @@ body #entries:has(>.entry),body .module-grid,body #entries .glossary{grid-templa
   line-height:1.35;
 }
 .topic-home .topic-list button>span {min-width:0;text-align:left}
+</style><style>
+.topic-home .topic-list button>span {display:flex;flex-direction:column;align-self:stretch;flex:1}
+.topic-home .topic-list .topic-description {display:block;margin:6px 0 10px;color:var(--muted);font-size:.94rem;line-height:1.45;font-weight:400}
+.topic-home .topic-list .topic-count {margin-top:auto}
+@media(max-width:40rem){.topic-home .topic-list button{padding:12px}.topic-home .topic-list .topic-description{font-size:.875rem;line-height:1.4}}
 </style></head>
 <body>
   <a class="skip" href="#contingut">Aneu al contingut</a>
@@ -301,6 +306,14 @@ document.addEventListener('DOMContentLoaded', () => {
   topics.className = 'topic-list';
   topics.setAttribute('role','group');
   topics.setAttribute('aria-label','Temes');
+  const topicDescriptions = {
+    "": "Activitats per descobrir la IA a I5 i primària, amb materials de suport.",
+    "criteri": "Pistes per distingir qui ha creat un contingut i comprovar si és fiable.",
+    "disseny": "Disseny d’un robot que ajuda i d’un assistent que avisa del mal temps.",
+    "equitat": "Jocs per detectar quan les decisions d’un robot són injustes.",
+    "dades": "Com aprèn un robot amb exemples i com fa recomanacions.",
+    "escriptura": "Taller per revisar un esborrany de la IA i fer-ne un relat propi."
+};
   function topic(title,key,value) {
     const b = document.createElement('button');
     b.type = 'button';
@@ -310,7 +323,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const count = document.createElement('small');
     count.className = 'topic-count';
     count.textContent = total + (total === 1 ? ' proposta' : ' propostes');
-    label.append(document.createTextNode(title),count);
+    const description = document.createElement('span');
+    description.className = 'topic-description';
+    description.textContent = topicDescriptions[value] || '';
+    label.append(document.createTextNode(title),description,count);
     b.append(icon(key),label);
     b.onclick = () => choose(value);
     topics.append(b);

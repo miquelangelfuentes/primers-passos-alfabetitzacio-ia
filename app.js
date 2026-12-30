@@ -99,21 +99,33 @@ function card(item, material = false) {
   return entry;
 }
 
-function render() {
+function render(requested = 1, targetId = '') {
+  function pageOf(items) {
+    const size = 8;
+    const max = Math.max(1, Math.ceil(items.length / size));
+    const index = targetId ? items.findIndex(row => row.id === targetId) : -1;
+    const current = index < 0 ? Math.max(1, Math.min(requested,max)) : Math.floor(index / size) + 1;
+    results.dataset.current = current;
+    results.dataset.pages = max;
+    results.dispatchEvent(new CustomEvent('catalog-page',{detail:{current,max}}));
+    return items.slice((current-1)*size,current*size);
+  }
   const words = normalized(cerca.value).trim().split(/\s+/).filter(Boolean);
   const visible = haystack => words.every(word => haystack.includes(word));
   for (const id of ["field-stage", "field-theme", "field-mode"]) get(id).hidden = view === "glossari";
   if (view === "glossari") {
     const filtered = terms.filter(term => visible(normalized(term.slice(0, 3).join(" "))));
     const list = element("dl", "", "glossary");
-    for (const [ca, en, description, page] of filtered) {
+    for (const [ca, en, description, page] of pageOf(filtered)) {
       const term = element("dt", ca);
       const original = element("span", ` - ${en}`);
       original.lang = "en";
       term.append(original);
       const meaning = element("dd", description);
       meaning.append(document.createTextNode(" "), source(page));
-      list.append(term, meaning);
+      const pair = document.createElement("div");
+      pair.append(term, meaning);
+      list.append(pair);
     }
     results.replaceChildren(...(filtered.length ? [list] : []));
     get("status").textContent = filtered.length ? `${filtered.length} ${filtered.length === 1 ? "terme" : "termes"}` : "Cap terme. Proveu una altra cerca.";
@@ -123,7 +135,7 @@ function render() {
   const shown = indexed.filter(item => (!etapa.value || item.tram === etapa.value)
     && (!tema.value || item.tema === tema.value) && (!modalitat.value || item.mode === modalitat.value)
     && visible(`${item.search} ${normalized(item.id)}-m ${normalized(item.material.join(" "))}`));
-  results.replaceChildren(...shown.map(item => card(item, material)));
+  results.replaceChildren(...pageOf(shown).map(item => card(item, material)));
   const label = material ? (shown.length === 1 ? "material" : "materials") : (shown.length === 1 ? "proposta didàctica" : "propostes didàctiques");
   get("status").textContent = shown.length ? `${shown.length} ${label}` : "Cap resultat. Proveu una altra cerca o esborreu els filtres.";
 }
@@ -138,7 +150,7 @@ function navigate() {
   view = match[2] ? "materials" : "activitats";
   get("views").querySelector(`[value="${view}"]`).checked = true;
   reset();
-  render();
+  render(1, match[1]);
   const entry = get(match[1] + (match[2] || ""));
   entry.open = true;
   entry.querySelector("summary").focus();

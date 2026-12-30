@@ -10,6 +10,19 @@
   <script defer src="assets/activitats.js?v=review-1"></script>
   <script defer src="assets/glossari.js?v=review-1"></script>
   <script defer src="app.js?v=review-1"></script>
+<style>
+.cover-photo{margin:1.2rem 0 0;min-width:0}
+.cover-photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:1.1rem}
+.cover-photo figcaption{font-size:.8rem;line-height:1.5;margin-top:.4rem;text-align:right}
+.cover-photo a{color:inherit;text-underline-offset:.18em}
+@media(min-width:54rem){
+.cover-layout{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);align-items:center;gap:clamp(1.6rem,3vw,3rem)}
+.cover-layout h1{font-size:clamp(2.4rem,4.2vw,3.55rem);text-wrap:balance;line-height:1.06}
+.cover-photo{margin:0}
+.cover-photo img{aspect-ratio:4/3}
+}
+@media print{.cover-photo{display:none}.cover-layout{display:block}}
+</style>
 </head>
 <body>
   <a class="skip" href="#contingut">Aneu al contingut</a>
@@ -24,11 +37,11 @@
     </div>
   </header>
   <main class="wrap" id="contingut" tabindex="-1">
-    <section class="intro" aria-labelledby="titular">
+    <section class="intro cover-layout" aria-labelledby="titular"><div>
       <p class="project-source">Adaptació d’ISTE+ASCD</p>
       <h1 id="titular">Primers passos en l’alfabetització en IA</h1>
       <p>Deu propostes didàctiques d’ISTE+ASCD adaptades per a I5 i primària, amb materials de suport, un glossari i orientacions per al currículum català.</p>
-    </section>
+    </div><figure class="cover-photo"><img src="https://images.unsplash.com/photo-1703756292064-ef0f27fa6bf4?w=960&amp;q=80" alt="Llapis de colors alineats" referrerpolicy="no-referrer" fetchpriority="high"><figcaption>Foto de <a href="https://unsplash.com/photos/a-row-of-colored-pencils-sitting-next-to-each-other-lol2DZw3fss">William Warby</a> · <a href="https://unsplash.com/license" lang="en">Unsplash</a></figcaption></figure></section>
     <section id="cataleg" aria-labelledby="cataleg-titol">
       <h2 id="cataleg-titol" class="sr-only">Catàleg</h2>
       <fieldset id="views" class="views">
